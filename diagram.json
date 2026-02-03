@@ -1,0 +1,142 @@
+{
+    "version": 1,
+    "author": "Antigravity",
+    "editor": "wokwi",
+    "parts": [
+        {
+            "type": "board-pi-pico-w",
+            "id": "pico",
+            "top": 0,
+            "left": 0,
+            "attrs": {}
+        },
+        {
+            "type": "wokwi-dht22",
+            "id": "dht1",
+            "top": -80,
+            "left": 120,
+            "attrs": {}
+        },
+        {
+            "type": "wokwi-photoresistor-sensor",
+            "id": "ldr1",
+            "top": -80,
+            "left": -100,
+            "attrs": {}
+        },
+        {
+            "type": "wokwi-neopixel-ring",
+            "id": "ring1",
+            "top": 100,
+            "left": -50,
+            "attrs": {
+                "pixels": "16"
+            }
+        },
+        {
+            "type": "wokwi-resistor",
+            "id": "r1",
+            "top": -40,
+            "left": 150,
+            "attrs": {
+                "value": "10000"
+            }
+        },
+        {
+            "type": "wokwi-resistor",
+            "id": "r3",
+            "top": 80,
+            "left": 50,
+            "attrs": {
+                "value": "330"
+            }
+        }
+    ],
+    "connections": [
+        [
+            "pico:GP0",
+            "$serialMonitor:RX",
+            "",
+            []
+        ],
+        [
+            "pico:GP1",
+            "$serialMonitor:TX",
+            "",
+            []
+        ],
+        [
+            "dht1:VCC",
+            "pico:3V3",
+            "red",
+            []
+        ],
+        [
+            "dht1:GND",
+            "pico:GND",
+            "black",
+            []
+        ],
+        [
+            "dht1:SDA",
+            "pico:GP15",
+            "green",
+            []
+        ],
+        [
+            "r1:1",
+            "pico:3V3",
+            "red",
+            []
+        ],
+        [
+            "r1:2",
+            "dht1:SDA",
+            "green",
+            []
+        ],
+        [
+            "ldr1:VCC",
+            "pico:3V3",
+            "red",
+            []
+        ],
+        [
+            "ldr1:GND",
+            "pico:GND",
+            "black",
+            []
+        ],
+        [
+            "ldr1:AO",
+            "pico:GP26",
+            "yellow",
+            []
+        ],
+        [
+            "ring1:VCC",
+            "pico:VBUS",
+            "red",
+            []
+        ],
+        [
+            "ring1:GND",
+            "pico:GND",
+            "black",
+            []
+        ],
+        [
+            "ring1:DIN",
+            "r3:1",
+            "blue",
+            []
+        ],
+        [
+            "r3:2",
+            "pico:GP16",
+            "blue",
+            []
+        ]
+    ],
+    "dependencies": {}
+}
